@@ -1,0 +1,99 @@
+# Описание Xcode-проекта для XcodeGen (инструмент разработчика, в приложение не попадает).
+# Сгенерировать QuizConstructor.xcodeproj:  xcodegen generate
+name: QuizConstructor
+options:
+  bundleIdPrefix: com.example.quiz
+  developmentLanguage: ru
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+    tvOS: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    DEVELOPMENT_TEAM: ""   # укажите свою команду в Xcode → Signing & Capabilities
+
+packages:
+  QuizKit:
+    path: QuizKit
+
+targets:
+  QuizMaker:
+    type: application
+    supportedDestinations: [iOS, macOS]
+    sources:
+      - path: QuizMaker
+    dependencies:
+      - package: QuizKit
+    info:
+      path: QuizMaker/Support/Info.plist
+      properties:
+        CFBundleDisplayName: Квиз-конструктор
+        CFBundleDevelopmentRegion: ru
+        CFBundleLocalizations: [ru]
+        LSApplicationCategoryType: public.app-category.entertainment
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSLocalNetworkUsageDescription: Нужно, чтобы телефоны игроков и экраны зала подключились к игре в вашей Wi-Fi-сети.
+        NSBonjourServices: [_quizhall._tcp]
+        NSPhotoLibraryUsageDescription: Нужно, чтобы прикрепить к вопросам картинки и видео из медиатеки.
+    entitlements:
+      path: QuizMaker/Support/QuizMaker.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.server: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-only: true
+    settings:
+      base:
+        PRODUCT_NAME: QuizMaker
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.quiz.maker
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        ENABLE_PREVIEWS: YES
+
+  QuizHall:
+    type: application
+    platform: tvOS
+    sources:
+      - path: QuizHall
+    dependencies:
+      - package: QuizKit
+    info:
+      path: QuizHall/Info.plist
+      properties:
+        CFBundleDisplayName: Квиз · Зал
+        CFBundleDevelopmentRegion: ru
+        CFBundleLocalizations: [ru]
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: Нужно, чтобы найти ведущего игры в вашей Wi-Fi-сети.
+        NSBonjourServices: [_quizhall._tcp]
+    settings:
+      base:
+        PRODUCT_NAME: QuizHall
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.quiz.hall
+        TARGETED_DEVICE_FAMILY: "3"
+        ENABLE_PREVIEWS: YES
+
+schemes:
+  QuizMaker:
+    build:
+      targets:
+        QuizMaker: all
+    test:
+      targets:
+        - package: QuizKit/QuizKitTests
+  QuizHall:
+    build:
+      targets:
+        QuizHall: all
